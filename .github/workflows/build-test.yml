@@ -1,10 +1,13 @@
 name: Build and Test
+
 on:
   workflow_dispatch:
   push:
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
+
     steps:
       - name: ✈️ Checkout repository
         uses: actions/checkout@v4
@@ -14,7 +17,7 @@ jobs:
         with:
           node-version: 20
 
-       - name: 🔥 Install dependencies
+      - name: 🔥 Install dependencies
         run: npm install
 
       - name: 🔍 Run SCA
@@ -22,5 +25,6 @@ jobs:
 
       - name: 🌍 Build application
         run: npm run build
+
       - name: ✅ Execute tests
         run: npm test
