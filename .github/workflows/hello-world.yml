@@ -1,0 +1,16 @@
+name: Hello World
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ✈️ Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🌍 Display hello_world.txt
+        run: cat hello_world.txt
